@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+papery/
+venv/
+.venv/
+env/
+conda-env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data & runtime artifacts
+data/chroma_db/
+data/user_papers/
+data/papers/*.pdf
+!data/papers/.gitkeep
+!data/chroma_db/.gitkeep
+!data/user_papers/.gitkeep
+!data/eval/.gitkeep
+!results/charts/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

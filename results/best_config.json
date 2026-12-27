@@ -1,0 +1,68 @@
+{
+  "CHUNK_SIZE": 800,
+  "CHUNK_OVERLAP": 160,
+  "VECTOR_TOP_K": 5,
+  "BM25_TOP_K": 5,
+  "RERANK_TOP_K": 5,
+  "RRF_WEIGHT_VECTOR": 0.5,
+  "RRF_WEIGHT_BM25": 0.5,
+  "DEFAULT_RETRIEVAL_MODE": "vector",
+  "SELECTED_FROM": "manual_override_vector",
+  "MANUAL_DEFAULT_OVERRIDE": true,
+  "MODE_CONFIGS": {
+    "vector": {
+      "chunk_size": 800,
+      "chunk_overlap": 160,
+      "vector_top_k": 5,
+      "bm25_top_k": 5,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.5,
+      "rrf_weight_bm25": 0.5
+    },
+    "bm25": {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "vector_top_k": 5,
+      "bm25_top_k": 5,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.5,
+      "rrf_weight_bm25": 0.5
+    },
+    "hybrid_rrf": {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "vector_top_k": 20,
+      "bm25_top_k": 20,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.3,
+      "rrf_weight_bm25": 0.7
+    },
+    "vector_rerank": {
+      "chunk_size": 800,
+      "chunk_overlap": 160,
+      "vector_top_k": 20,
+      "bm25_top_k": 20,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.5,
+      "rrf_weight_bm25": 0.5
+    },
+    "bm25_rerank": {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "vector_top_k": 20,
+      "bm25_top_k": 20,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.5,
+      "rrf_weight_bm25": 0.5
+    },
+    "hybrid_rerank": {
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "vector_top_k": 20,
+      "bm25_top_k": 20,
+      "rerank_top_k": 5,
+      "rrf_weight_vector": 0.3,
+      "rrf_weight_bm25": 0.7
+    }
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "doc_id": "2201.11990",
+    "title": "Using DeepSpeed and Megatron to Train Megatron-Turing NLG 530B, A Large-Scale Generative Language Model",
+    "published": "2022-01-28",
+    "pdf_url": "https://arxiv.org/pdf/2201.11990v3",
+    "filename": "2201.11990.pdf",
+    "size_bytes": 1324980
+  },
+  {
+    "doc_id": "1706.03762",
+    "title": "Attention Is All You Need",
+    "published": "2017-06-12",
+    "pdf_url": "https://arxiv.org/pdf/1706.03762v7",
+    "filename": "1706.03762.pdf",
+    "size_bytes": 2215244
+  },
+  {
+    "doc_id": "2005.14165",
+    "title": "Language Models are Few-Shot Learners",
+    "published": "2020-05-28",
+    "pdf_url": "https://arxiv.org/pdf/2005.14165v4",
+    "filename": "2005.14165.pdf",
+    "size_bytes": 6768044
+  },
+  {
+    "doc_id": "1810.04805",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "published": "2018-10-11",
+    "pdf_url": "https://arxiv.org/pdf/1810.04805v2",
+    "filename": "1810.04805.pdf",
+    "size_bytes": 775166
+  },
+  {
+    "doc_id": "2210.03629",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "published": "2022-10-06",
+    "pdf_url": "https://arxiv.org/pdf/2210.03629v3",
+    "filename": "2210.03629.pdf",
+    "size_bytes": 633805
+  },
+  {
+    "doc_id": "2305.14314",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "published": "2023-05-23",
+    "pdf_url": "https://arxiv.org/pdf/2305.14314v1",
+    "filename": "2305.14314.pdf",
+    "size_bytes": 1065470
+  },
+  {
+    "doc_id": "2004.04906",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "published": "2020-04-10",
+    "pdf_url": "https://arxiv.org/pdf/2004.04906v3",
+    "filename": "2004.04906.pdf",
+    "size_bytes": 383508
+  },
+  {
+    "doc_id": "2312.10997",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "published": "2023-12-18",
+    "pdf_url": "https://arxiv.org/pdf/2312.10997v5",
+    "filename": "2312.10997.pdf",
+    "size_bytes": 1662567
+  },
+  {
+    "doc_id": "2005.11401",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "published": "2020-05-22",
+    "pdf_url": "https://arxiv.org/pdf/2005.11401v4",
+    "filename": "2005.11401.pdf",
+    "size_bytes": 885323
+  },
+  {
+    "doc_id": "2106.09685",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "published": "2021-06-17",
+    "pdf_url": "https://arxiv.org/pdf/2106.09685v2",
+    "filename": "2106.09685.pdf",
+    "size_bytes": 1609513
+  }
+]

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchMate</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f1c18'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23faf7f0'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-name">ResearchMate</span>
+    </div>
+
+    <button type="button" id="open-library-btn" class="library-btn" aria-haspopup="dialog" aria-controls="library-drawer">
+      My Library <span id="library-badge" class="badge">0 selected</span>
+    </button>
+  </header>
+
+  <main class="desk">
+    <!-- Friendly Empty State when no papers are uploaded -->
+    <section id="empty-library-screen" class="empty-desk hidden">
+      <!-- Subtle drifting stationery along the sides (inline SVG only, low opacity, non-interactive) -->
+      <div class="desk-drift" aria-hidden="true">
+        <svg class="drift-item d1" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6h20l6 6v22H8z"/><path d="M28 6v6h6M13 18h14M13 24h10"/></svg>
+        <svg class="drift-item d2" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h14a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H4z"/><path d="M40 6H26a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h15z"/></svg>
+        <svg class="drift-item d3" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><circle cx="33" cy="11" r="6"/><path d="M17 11h10M5 10l-3-2M39 10l3-2"/></svg>
+        <svg class="drift-item d4" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 30L28 14l5 5-16 16-7 2z"/><path d="M25 17l5 5"/></svg>
+        <svg class="drift-item d5" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 5h16l6 6v24H10z"/><path d="M15 16h12M15 22h12M15 28h7"/></svg>
+        <svg class="drift-item d6" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h14a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H4z"/><path d="M40 6H26a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h15z"/></svg>
+        <svg class="drift-item d7" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 30L28 14l5 5-16 16-7 2z"/><path d="M25 17l5 5"/></svg>
+        <svg class="drift-item d8" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><circle cx="33" cy="11" r="6"/><path d="M17 11h10"/></svg>
+        <svg class="drift-item d9" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6h20l6 6v22H8z"/><path d="M28 6v6h6M13 18h14"/></svg>
+        <svg class="drift-item d10" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 5h20v30H10z"/><path d="M15 13h10M15 19h10M15 25h6"/></svg>
+      </div>
+
+      <div class="empty-content">
+        <h1 class="empty-title">Ask your papers anything</h1>
+        <p class="empty-subtitle">Upload your PDFs and get answers you can trace to the page.</p>
+
+        <div id="empty-drop-zone" class="hero-drop-zone" role="button" tabindex="0" aria-label="Upload PDF papers">
+          <input type="file" id="empty-file-input" accept=".pdf" multiple hidden />
+
+          <div class="drop-idle-state">
+            <div class="paper-icon-wrap" aria-hidden="true">
+              <svg class="paper-icon" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 4h20l10 10v38H10z"/>
+                <path d="M30 4v10h10"/>
+                <path d="M17 24h16M17 32h16M17 40h10"/>
+              </svg>
+              <svg class="sliding-page" viewBox="0 0 36 44" fill="var(--surface)" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 2h20l8 8v32H4z"/>
+                <path d="M24 2v8h8"/>
+              </svg>
+            </div>
+            <p class="hero-drop-title">Drop your PDFs here</p>
+            <button type="button" id="empty-browse-btn" class="primary-btn choose-btn">Choose PDFs</button>
+          </div>
+
+          <div class="drop-indexing-state hidden" id="empty-indexing-state" aria-live="polite">
+            <div class="book-loader" aria-hidden="true">
+              <span class="page p1"></span>
+              <span class="page p2"></span>
+              <span class="page p3"></span>
+            </div>
+            <p class="hero-drop-title">Reading your paper...</p>
+          </div>
+        </div>
+        <div id="empty-upload-status" class="upload-status hidden"></div>
+      </div>
+    </section>
+
+    <!-- Main Centered Question Focal Area -->
+    <section id="workspace" class="workspace">
+      <div class="hero-ask">
+        <h1 class="hero-title">What would you like to know?</h1>
+        <form id="ask-form" class="ask-form">
+          <textarea
+            id="question-input"
+            rows="3"
+            placeholder="Ask a question across your selected papers..."
+            required
+          ></textarea>
+          <div class="ask-footer">
+            <div class="controls-inline">
+              <div class="segmented" role="group" aria-label="Search method">
+                <button type="button" class="seg-btn" data-search="bm25">BM25</button>
+                <button type="button" class="seg-btn active" data-search="vector">Vector (semantic)</button>
+              </div>
+
+              <label class="rerank-toggle" for="rerank-switch">
+                <span>Re-ranking</span>
+                <input type="checkbox" id="rerank-switch" />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <button type="submit" id="ask-btn" class="primary-btn">Ask</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Loading: pages being leafed through -->
+      <section id="loading-area" class="loading-area hidden" aria-live="polite">
+        <div class="book-loader" aria-hidden="true">
+          <span class="page p1"></span>
+          <span class="page p2"></span>
+          <span class="page p3"></span>
+        </div>
+        <span>Leafing through your papers...</span>
+      </section>
+
+      <!-- Answer & Sources -->
+      <section id="results-area" class="results-area hidden">
+        <article class="answer-card">
+          <div class="answer-top">
+            <h2>Answer</h2>
+            <div id="metrics-bar" class="metrics-bar"></div>
+          </div>
+          <div id="uncited-banner" class="uncited-banner hidden"></div>
+          <div id="answer-body" class="answer-body"></div>
+
+          <!-- RAGAS Evaluation Panel -->
+          <div class="ragas-panel">
+            <div class="ragas-header">
+              <div>
+                <h3>Evaluate this answer</h3>
+                <span class="ragas-note">LLM-judged estimates</span>
+              </div>
+              <button type="button" id="ragas-btn" class="secondary-btn">Evaluate with RAGAS</button>
+            </div>
+
+            <label for="ground-truth-input" class="gt-label">True answer (optional, required for Context Precision &amp; Context Recall)</label>
+            <textarea
+              id="ground-truth-input"
+              rows="2"
+              placeholder="Enter your own reference answer here..."
+            ></textarea>
+
+            <div id="ragas-loading" class="ragas-loading hidden">Evaluating exact answer and retrieved chunks...</div>
+            <div id="ragas-error" class="ragas-error hidden"></div>
+            <div id="ragas-results" class="ragas-grid hidden"></div>
+          </div>
+        </article>
+
+        <div class="citations-block">
+          <h3>Retrieved Sources</h3>
+          <div id="citations-list" class="citations-list"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Slide-over Library Drawer -->
+  <div id="library-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title">My Library</h2>
+          <p class="drawer-sub"><span id="selected-count">0</span> of <span id="library-count">0</span> selected</p>
+        </div>
+        <button type="button" id="close-library-btn" class="ghost-btn" aria-label="Close library">Close</button>
+      </div>
+
+      <div id="drop-zone" class="drop-zone compact">
+        <input type="file" id="file-input" accept=".pdf" multiple hidden />
+        <p class="drop-title">Add PDF papers</p>
+        <p class="drop-sub">Drop files here or <button type="button" id="browse-btn" class="link-btn">browse</button></p>
+      </div>
+      <div id="upload-status" class="upload-status hidden"></div>
+
+      <div class="drawer-actions">
+        <button type="button" id="toggle-all-btn" class="link-btn hidden">Select all</button>
+      </div>
+
+      <div id="paper-list" class="paper-list"></div>
+    </aside>
+  </div>
+
+  <!-- Highlighted PDF Page Modal -->
+  <div id="pdf-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Paper</h3>
+          <p id="modal-meta" class="modal-meta">Page 1</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="prev-page-btn" class="ghost-btn" aria-label="Previous page">Prev</button>
+          <span id="page-indicator" class="page-indicator">1 / 1</span>
+          <button type="button" id="next-page-btn" class="ghost-btn" aria-label="Next page">Next</button>
+          <a id="raw-pdf-link" href="#" target="_blank" rel="noopener" class="ghost-btn">Open PDF</a>
+          <button type="button" id="close-modal-btn" class="ghost-btn" aria-label="Close viewer">Close</button>
+        </div>
+      </div>
+      <div id="modal-excerpt-banner" class="modal-excerpt-banner hidden"></div>
+      <div class="modal-body">
+        <div id="page-loading" class="page-loading hidden">Rendering page...</div>
+        <img id="pdf-page-img" src="" alt="Highlighted PDF Page" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Gate -->
+  <div id="login-screen" class="login-screen hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form id="login-form" class="login-card">
+      <span class="brand-mark login-mark" aria-hidden="true">R</span>
+      <h1 id="login-title">ResearchMate</h1>
+      <p class="login-sub">Enter the demo password to access your private reading desk.</p>
+      <input type="password" id="login-password" placeholder="Demo password" required autocomplete="current-password" />
+      <p id="login-error" class="ragas-err-inline hidden"></p>
+      <button type="submit" id="login-btn" class="primary-btn">Sign in</button>
+    </form>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

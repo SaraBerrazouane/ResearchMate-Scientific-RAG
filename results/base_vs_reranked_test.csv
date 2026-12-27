@@ -1,0 +1,4 @@
+base,reranked,delta_ndcg_at_5,ci95_low,ci95_high,delta_recall_at_5,delta_mrr,delta_latency_ms
+vector,vector_rerank,0.1273,0.0375,0.2173,0.1,0.1443,1232.58
+bm25,bm25_rerank,-0.018,-0.101,0.0706,-0.09,0.0004,1498.05
+hybrid_rrf,hybrid_rerank,0.0217,-0.0698,0.1154,-0.03,0.0294,1502.39
