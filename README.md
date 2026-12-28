@@ -1,4 +1,4 @@
-#ResearchMate-Scientific-RAG
+# ResearchMate-Scientific-RAG
 
 A research paper assistant that lets you ask questions about scientific PDFs and verify answers through citations linked to the original document.
 
