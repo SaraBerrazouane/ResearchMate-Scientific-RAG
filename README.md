@@ -2,6 +2,9 @@
 
 **Ask questions about research papers and check every answer in the original PDF.**
 
+![A citation opens the PDF with the passage highlighted](docs/citation-highlight.png)
+*A citation opens the PDF with the passage highlighted*
+
 ## What it does
 
 - Upload and manage PDF papers
@@ -9,6 +12,14 @@
 - Click a citation to open the page with the passage highlighted
 - Choose keyword (BM25) or semantic search, with optional reranking
 - Evaluate answers with RAGAS
+
+## Screenshots
+
+![Answer with numbered citations](docs/cited-answer.png)
+*Answer with numbered citations*
+
+![RAGAS scores for an answer](docs/ragas-scores.png)
+*RAGAS scores for an answer*
 
 ## How it works
 
