@@ -2,7 +2,7 @@
 
 **Ask questions about research papers and check every answer in the original PDF.**
 
-![A citation opens the PDF with the passage highlighted](docs/citation-highlight.png)
+![A citation opens the PDF with the passage highlighted](citation-highlight.png)
 *A citation opens the PDF with the passage highlighted*
 
 ## What it does
@@ -15,10 +15,10 @@
 
 ## Screenshots
 
-![Answer with numbered citations](docs/cited-answer.png)
+![Answer with numbered citations](cited-answer.png)
 *Answer with numbered citations*
 
-![RAGAS scores for an answer](docs/ragas-scores.png)
+![RAGAS scores for an answer](ragas-scores.png)
 *RAGAS scores for an answer*
 
 ## How it works
